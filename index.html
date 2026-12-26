@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<title>چک‌لیست</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26334e;--text:#f2f6ff;--muted:#91a0ba;--mint:#55e0c0;--blue:#7297ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b3150 0%,transparent 42%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:680px;margin:auto;padding:26px 18px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--mint),#4a91d9);display:grid;place-items:center;color:#071321;font-size:23px;font-weight:900;box-shadow:0 8px 25px #55e0c033}.brand h1{font-size:20px;margin:0;font-weight:800}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px}.count{font-size:12px;color:var(--mint);background:#55e0c014;border:1px solid #55e0c033;padding:7px 11px;border-radius:30px}
+.hero{margin-bottom:22px}.hero h2{font-size:25px;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#17223a,#111a2c);border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:16px;box-shadow:0 14px 35px #0002}
+.label{font-size:12px;color:#b9c5d9;margin-bottom:9px;display:block}
+input,textarea{width:100%;border:1px solid #2b3a57;background:#0d1526;color:var(--text);border-radius:13px;padding:13px 14px;font:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px #55e0c018}
+textarea{min-height:116px;resize:vertical;line-height:1.9}
+button{font-family:inherit;border:0;cursor:pointer;font-weight:700}
+.primary{width:100%;margin-top:11px;padding:13px;border-radius:13px;background:linear-gradient(100deg,var(--mint),#70b8ff);color:#071321;font-size:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 12px}.section-head h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:11px}
+.list-card{padding:16px 15px;border:1px solid var(--line);border-radius:17px;background:#121b2e;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.list-icon{width:39px;height:39px;border-radius:12px;background:#55e0c018;color:var(--mint);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.list-info{flex:1;min-width:0}.list-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list-info small{color:var(--muted);font-size:11px}
+.progress{height:4px;background:#283650;border-radius:8px;margin-top:9px;overflow:hidden}.progress i{height:100%;display:block;background:var(--mint);border-radius:8px}
+.arrow{color:var(--muted);font-size:20px}
+.empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px}
+.back{background:#1b2942;color:#dce7fa;padding:9px 13px;border-radius:11px;font-size:12px;margin-bottom:16px}
+.detail-title{font-size:22px;margin:0 0 5px}.detail-meta{color:var(--muted);font-size:12px;margin-bottom:18px}
+.item{display:flex;align-items:center;gap:11px;padding:13px 12px;border:1px solid #26334e;background:#121b2e;border-radius:14px;margin-bottom:8px}
+.check{appearance:none;width:21px;height:21px;border:1.7px solid #60718f;border-radius:7px;flex-shrink:0;display:grid;place-items:center;padding:0;background:transparent}
+.check:checked{background:var(--mint);border-color:var(--mint)}.check:checked:after{content:'✓';color:#071321;font-size:14px;font-weight:900}
+.item span{flex:1;font-size:13px;overflow-wrap:anywhere}.item.done span{text-decoration:line-through;color:#71819b}
+.del{background:transparent;color:#71819b;font-size:17px;padding:3px 6px}
+.add-row{display:flex;gap:8px;margin-top:14px}.add-row input{flex:1;min-width:0}.add-row button{background:var(--mint);color:#071321;border-radius:12px;padding:0 18px}
+.detail-progress{height:7px;background:#283650;border-radius:10px;overflow:hidden;margin:12px 0 20px}.detail-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),#7297ff)}
+.actions{display:flex;gap:8px;margin-top:13px}.ghost{flex:1;padding:10px;border:1px solid var(--line);border-radius:11px;background:#18233a;color:#c5d1e5;font-size:11px}
+.hidden{display:none!important}.hint{font-size:11px;color:#7f91ad;margin-top:8px;line-height:1.8}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✓</div><div><h1>CHECKLIST</h1><p>مرتب، ساده، همیشه همراهت</p></div></div><div class="count" id="totalBadge">۰ لیست</div></header>
+<section id="home">
+<div class="hero"><h2>برنامه‌هات رو جمع‌وجور کن.</h2><p>هر چیزی که باید انجام بدی، یه جای مشخص داره.</p></div>
+<div class="panel"><label class="label">ساخت لیست جدید</label><input id="listName" placeholder="مثلاً خریدهای خونه..." maxlength="55"><button class="primary" onclick="createList()">＋ ساختن لیست</button></div>
+<div class="section-head"><h3>لیست‌های من</h3><span class="muted" id="listCount">۰ مورد</span></div>
+<div id="lists"></div>
+</section>
+<section id="detail" class="hidden">
+<button class="back" onclick="goHome()">← برگشت به لیست‌ها</button>
+<h2 class="detail-title" id="detailTitle"></h2><div class="detail-meta" id="detailMeta"></div>
+<div class="detail-progress"><i id="progressBar" style="width:0%"></i></div>
+<div class="panel"><label class="label">افزودن چند مورد (هر خط = یک مورد)</label><textarea id="bulkInput" placeholder="گوجه&#10;پیاز&#10;نان"></textarea><div class="hint">هر مورد رو در یک خط بنویس؛ خط‌های خالی نادیده گرفته می‌شن.</div><button class="primary" onclick="addBulk()">＋ افزودن موارد</button></div>
+<div class="section-head"><h3>موارد این لیست</h3><span class="muted" id="itemCount"></span></div><div id="items"></div>
+<div class="actions"><button class="ghost" onclick="renameList()">تغییر نام لیست</button><button class="ghost" onclick="deleteList()">حذف لیست</button><button class="ghost" onclick="clearDone()">پاک‌کردن انجام‌شده‌ها</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let data=JSON.parse(localStorage.getItem('aventus_checklists')||'[]'),active=null;
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);function save(){localStorage.setItem('aventus_checklists',JSON.stringify(data));}
+function createList(){let name=$('listName').value.trim();if(!name){$('listName').focus();return}data.unshift({id:Date.now(),name,items:[]});$('listName').value='';save();renderHome();}
+function renderHome(){$('totalBadge').textContent=fa(data.length)+' لیست';$('listCount').textContent=fa(data.length)+' مورد';$('lists').innerHTML='';if(!data.length){$('lists').innerHTML='<div class="panel empty">هنوز لیستی نساختی؛ اولین لیستت رو ایجاد کن ✦</div>';return}
+data.forEach(l=>{let done=l.items.filter(x=>x.done).length,total=l.items.length,p=total?done/total*100:0;let el=document.createElement('div');el.className='list-card';el.innerHTML=`<div class="list-icon">☷</div><div class="list-info"><strong></strong><small>${fa(done)} از ${fa(total)} مورد انجام شده</small><div class="progress"><i style="width:${p}%"></i></div></div><div class="arrow">‹</div>`;el.querySelector('strong').textContent=l.name;el.onclick=()=>openList(l.id);$('lists').append(el);});}
+function openList(id){active=id;$('home').classList.add('hidden');$('detail').classList.remove('hidden');renderDetail();}
+function goHome(){$('detail').classList.add('hidden');$('home').classList.remove('hidden');renderHome();}
+function current(){return data.find(x=>x.id===active)}
+function renderDetail(){let l=current();if(!l)return goHome();let done=l.items.filter(x=>x.done).length,total=l.items.length;$('detailTitle').textContent=l.name;$('detailMeta').textContent=fa(done)+' از '+fa(total)+' مورد انجام شده';$('progressBar').style.width=(total?done/total*100:0)+'%';$('itemCount').textContent=fa(total)+' مورد';$('items').innerHTML='';if(!total){$('items').innerHTML='<div class="panel empty">هنوز موردی اضافه نشده.</div>';return}
+l.items.forEach((it,i)=>{let row=document.createElement('div');row.className='item'+(it.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.className='check';cb.checked=it.done;cb.onchange=()=>{it.done=cb.checked;save();renderDetail()};let span=document.createElement('span');span.textContent=it.text;let del=document.createElement('button');del.className='del';del.textContent='×';del.title='حذف مورد';del.onclick=()=>{l.items.splice(i,1);save();renderDetail()};row.append(cb,span,del);$('items').append(row);});}
+function addBulk(){let l=current(),lines=$('bulkInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return;lines.forEach(text=>l.items.push({text,done:false}));$('bulkInput').value='';save();renderDetail();}
+function renameList(){let l=current(),n=prompt('نام جدید لیست:',l.name);if(n&&n.trim()){l.name=n.trim();save();renderDetail();}}
+function deleteList(){if(!confirm('این لیست و تمام مواردش حذف شود؟'))return;data=data.filter(x=>x.id!==active);save();goHome();}
+function clearDone(){let l=current();l.items=l.items.filter(x=>!x.done);save();renderDetail();}
+$('listName').addEventListener('keydown',e=>{if(e.key==='Enter')createList()});renderHome();
+</script></body></html>
