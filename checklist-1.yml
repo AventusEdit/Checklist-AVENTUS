@@ -1,0 +1,135 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Create Android project
+        run: |
+          mkdir -p app/app/src/main/assets app/app/src/main/java/com/aventus/checklist app/app/src/main/res/drawable app/app/src/main/res/values
+          cp checklist.html app/app/src/main/assets/index.html
+          curl -fsSLg "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn[wght].woff2" -o app/app/src/main/assets/vazir.woff2 || echo "font skipped"
+          echo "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" | base64 -d > app/app/key.p12
+
+          cat > app/settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.6.1' apply false }
+          EOF
+
+          cat > app/app/build.gradle <<EOF
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'com.aventus.checklist'
+            compileSdk 34
+            defaultConfig {
+              applicationId 'com.aventus.checklist'
+              minSdk 24
+              targetSdk 34
+              versionCode ${GITHUB_RUN_NUMBER}
+              versionName '1.${GITHUB_RUN_NUMBER}'
+            }
+            signingConfigs { fixed { storeFile file('key.p12'); storePassword 'android'; keyAlias 'key'; keyPassword 'android'; storeType 'pkcs12' } }
+            buildTypes { debug { signingConfig signingConfigs.fixed } }
+          }
+          EOF
+
+          cat > app/app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.VIBRATE"/>
+            <application android:label="Checklist" android:icon="@drawable/icon" android:theme="@style/App">
+              <activity android:name=".MainActivity" android:exported="true"
+                  android:windowSoftInputMode="adjustResize"
+                  android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat > app/app/src/main/res/values/styles.xml <<'EOF'
+          <resources>
+            <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+              <item name="android:windowBackground">#eef0fb</item>
+              <item name="android:statusBarColor">#eef0fb</item>
+              <item name="android:windowLightStatusBar">true</item>
+            </style>
+          </resources>
+          EOF
+
+          cat > app/app/src/main/res/drawable/icon.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#4b45e6" android:pathData="M28,4h52a24,24 0,0 1,24 24v52a24,24 0,0 1,-24 24h-52a24,24 0,0 1,-24 -24v-52a24,24 0,0 1,24 -24z"/>
+            <path android:strokeColor="#c9f45c" android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30,56l17,17l32,-36"/>
+          </vector>
+          EOF
+
+          cat > app/app/src/main/java/com/aventus/checklist/MainActivity.java <<'EOF'
+          package com.aventus.checklist;
+
+          import android.app.Activity;
+          import android.graphics.Color;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+
+          public class MainActivity extends Activity {
+              private WebView web;
+
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  web = new WebView(this);
+                  web.getSettings().setJavaScriptEnabled(true);
+                  web.getSettings().setDomStorageEnabled(true);
+                  web.addJavascriptInterface(this, "Android");
+                  setContentView(web);
+                  web.loadUrl("file:///android_asset/index.html");
+              }
+
+              @JavascriptInterface
+              public void bars(final String color, final boolean dark) {
+                  runOnUiThread(() -> {
+                      int c = Color.parseColor(color);
+                      getWindow().setStatusBarColor(c);
+                      web.setBackgroundColor(c);
+                      View v = getWindow().getDecorView();
+                      v.setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                  });
+              }
+
+              @Override
+              public void onBackPressed() {
+                  web.evaluateJavascript("window.goBack()", r -> {
+                      if (!"true".equals(r)) finish();
+                  });
+              }
+          }
+          EOF
+      - name: Build
+        run: gradle -p app assembleDebug --no-daemon
+      - run: cp app/app/build/outputs/apk/debug/app-debug.apk checklist.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checklist-apk
+          path: checklist.apk
